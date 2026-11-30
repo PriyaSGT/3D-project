@@ -7,8 +7,8 @@ import {navLinks} from "@/constants";
 
 export default function Navbar() {
   return (
-    <header className="w-screen fixed flex-center bg-black px-6 py-4 z-50">
-      <nav className="container mx-auto flex-between">
+    <header className="w-screen fixed flex-center bg-black px-16 py-4 z-50">
+      <nav className="container flex-between">
         <Link href="/">
           <img src="/logo.svg" alt="Logo" className="h-10 w-auto" />
         </Link>
