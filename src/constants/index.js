@@ -1,4 +1,4 @@
-export const navLink = [
+export const navLinks = [
             { label: "Store", href: "/store"},
             { label: "Mac", href: "/mac"},
             { label: "iPhone", href: "/iphone"},

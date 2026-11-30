@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import React from "react";
-import {navLinks} from "@/constants/index";
+import {navLinks} from "@/constants";
 
 export default function Navbar() {
   return (
