@@ -1,8 +1,11 @@
 import Image from "next/image";
 import Navbar from "@/components/navbar";
 import Hero from "@/components/hero";
-import ProductViewer from "@/components/productViewer";
-
+import ProductViewer from "../components/productViewer";
+import gsap from "gsap";
+import {ScrollTrigger, SplitText} from "gsap/all";
+ 
+gsap.registerPlugin(ScrollTrigger, SplitText);
 
 export default function Home() {
   return (
