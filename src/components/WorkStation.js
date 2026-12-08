@@ -7,6 +7,7 @@ import { useRouter } from 'next/navigation';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { PROJECTS } from '@/lib/projects';
+import ProjectInfoCard from '@/components/work/ProjectInfoCard';
 
 if (typeof window !== 'undefined') gsap.registerPlugin(ScrollTrigger);
 
@@ -54,6 +55,11 @@ export default function WorkSection() {
 
       gsap.set(cards, { opacity: 0 });
       gsap.set(medias, { scale: IN_SCALE, filter: `blur(${IN_BLUR}px)` });
+      
+      gsap.set('.info-dot', { scale: 0, autoAlpha: 0 });
+      gsap.set('.info-line', { strokeDashoffset: 1 });
+      gsap.set('.info-panel', { autoAlpha: 0, y: 24 });
+      gsap.set('.info-reveal', { autoAlpha: 0, y: 12 });
 
       const updateActive = () => {
         let active = -1;
@@ -77,6 +83,26 @@ export default function WorkSection() {
           counterRef.current.textContent = `${String(Math.max(active, 0) + 1).padStart(2, '0')} / ${String(cards.length).padStart(2, '0')}`;
         }
       };
+      
+      const addInfo = (tl, card, at) => {
+  const dot = card.querySelector('.info-dot');
+  const line = card.querySelector('.info-line');
+  const panel = card.querySelector('.info-panel');
+  const texts = card.querySelectorAll('.info-reveal');
+  const t = at + 0.5;
+  const keep = { immediateRender: false };
+
+  tl.fromTo(dot, { scale: 0, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.15, ease: 'back.out(2)', ...keep }, t)
+    .fromTo(line, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.25, ease: 'power2.inOut', ...keep }, t + 0.1)
+    .fromTo(panel, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.3, ease: 'power3.out', ...keep }, t + 0.25)
+    .fromTo(texts, { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.25, stagger: 0.05, ease: 'power3.out', ...keep }, t + 0.35);
+
+  const next = at + 1 + HOLD;
+  if (card !== cards[cards.length - 1]) {
+    tl.to([dot, panel], { autoAlpha: 0, duration: 0.4, ...keep }, next)
+      .to(line, { strokeDashoffset: 1, duration: 0.4, ...keep }, next);
+  }
+};
 
       const tl = gsap.timeline({
         defaults: { ease: 'none' },
@@ -92,8 +118,7 @@ export default function WorkSection() {
       });
 
       cards.forEach((card, i) => {
-        const at = i === 0 ? 0 : `+=${HOLD}`;
-
+        const at = i * (1 + HOLD);
         tl.fromTo(card, { opacity: 0 }, { opacity: 1, duration: 1, immediateRender: false }, at);
         tl.fromTo(
           medias[i],
@@ -110,9 +135,10 @@ export default function WorkSection() {
             '<'
           );
         }
+        addInfo(tl, card, at);
       });
 
-      tl.to({}, { duration: HOLD });
+      tl.to({}, { duration: HOLD }, cards.length * (1 + HOLD) - HOLD);
       updateActive();
 
       // Cursor parallax
@@ -138,7 +164,7 @@ export default function WorkSection() {
         lockScroll();
 
         const dim = dimRef.current;
-        const ui = [...stage.querySelectorAll('.card-cta-btn'), counterRef.current];
+        const ui = [...stage.querySelectorAll('.card-info'), counterRef.current];
 
         gsap.set(dolly, { transformPerspective: PERSPECTIVE, transformOrigin: '50% 50%' });
 
@@ -217,17 +243,7 @@ export default function WorkSection() {
               {/* Top shade: keeps the white header text readable on bright photos */}
 <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/60 via-black/25 to-transparent md:h-40" />
 
-              <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-                <Link
-                  href={`/projects/${p.slug}`}
-                  tabIndex={-1}
-                  aria-label={`View project: ${p.title}`}
-                  onClick={(e) => handleClick(e, `/projects/${p.slug}`)}
-                  className="card-cta-btn pointer-events-none inline-flex items-center gap-3 rounded-full border border-white/70 bg-white/10 px-6 py-3 text-xs uppercase tracking-[0.25em] text-white backdrop-blur-md transition hover:bg-white hover:text-black font-semibold"
-                >
-                  View project <span aria-hidden>→</span>
-                </Link>
-              </div>
+              <ProjectInfoCard project={p} onNavigate={handleClick} />
             </article>
           ))}
         </div>
