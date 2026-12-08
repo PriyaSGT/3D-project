@@ -116,7 +116,7 @@ const ModelSwitcher = ({ scale, isMobile }) => {
                 <group ref={largeMacbookRef}>
                     <MacbookModel16
                         scale={isMobile ? 0.05 : 0.08}
-                        position={[1, 0, 0]}
+                        position={[0, 0, 0]}
                     />
                 </group>
             </PresentationControls>
@@ -127,7 +127,7 @@ const ModelSwitcher = ({ scale, isMobile }) => {
                 <group ref={smallMacbookRef}>
                     <MacbookModel14
                         scale={isMobile ? 0.03 : 0.06}
-                        position={[1, 0, 0]}
+                        position={[0, 0, 0]}
                     />
                 </group>
             </PresentationControls>

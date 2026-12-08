@@ -1,10 +1,9 @@
 const navLinks = [
-  { label: "Store", href: "/store" },
-  { label: "Mac", href: "/mac" },
-  { label: "iPhone", href: "/iphone" },
-  { label: "iPad", href: "/ipad" },
-  { label: "Watch", href: "/watch" },
-  { label: "AirPods", href: "/airpods" }
+  { label: "Wandsworth Refurbishment", href: "/wandsworth-refurbishment" },
+  { label: "Rear Extension Ealing", href: "/rear-extension-ealing" },
+  { label: "Kitchen Extension", href: "/kitchen-extension" },
+  { label: "Timber Loft", href: "/timber-loft" },
+  { label: "Basement Dig Out", href: "/basement-dig-out" },
 ]
 
 const noChangeParts = [

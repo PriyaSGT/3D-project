@@ -22,7 +22,7 @@ const productViewer = () => {
             <div className="flex-center gap-5 mt-5">
                 <div className="color-control">
                     <div className={clsx('bg-neutral-300', color === '#adb5bd' && 'active')} onClick={() => setColor('#adb5bd')}/>
-                    <div className={clsx('bg-neutral-900', color === '#606060' && 'active')} onClick={() => setColor('#606060')}/>
+                    <div className={clsx('bg-neutral-900', color === '#696d6b' && 'active')} onClick={() => setColor('#696d6b')}/>
                 </div>
 
                 <div className="size-control">
