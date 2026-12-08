@@ -1,9 +1,9 @@
 const navLinks = [
-  { label: "Wandsworth Refurbishment", href: "/wandsworth-refurbishment" },
-  { label: "Rear Extension Ealing", href: "/rear-extension-ealing" },
-  { label: "Kitchen Extension", href: "/kitchen-extension" },
-  { label: "Timber Loft", href: "/timber-loft" },
-  { label: "Basement Dig Out", href: "/basement-dig-out" },
+  { label: "Wandsworth Refurbishment", href: "/projects/wandsworth-refurbishment" },
+  { label: "Rear Extension Ealing", href: "/projects/rear-extension-ealing" },
+  { label: "Kitchen Extension", href: "/projects/kitchen-extension" },
+  { label: "Timber Loft", href: "/projects/timber-loft" },
+  { label: "Basement Dig Out", href: "/projects/basement-dig-out" },
 ]
 
 const noChangeParts = [

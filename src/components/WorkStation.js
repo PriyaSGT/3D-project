@@ -201,6 +201,7 @@ export default function WorkSection() {
               style={{ zIndex: i + 1 }}
             >
               <div className="card-media absolute inset-0 will-change-transform">
+
                 <div className="card-parallax absolute -inset-[4%]">
                   <Image
                     src={p.img}
@@ -213,6 +214,8 @@ export default function WorkSection() {
                 </div>
               </div>
               <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/5 to-transparent" />
+              {/* Top shade: keeps the white header text readable on bright photos */}
+<div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/60 via-black/25 to-transparent md:h-40" />
 
               <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
                 <Link
@@ -220,7 +223,7 @@ export default function WorkSection() {
                   tabIndex={-1}
                   aria-label={`View project: ${p.title}`}
                   onClick={(e) => handleClick(e, `/projects/${p.slug}`)}
-                  className="card-cta-btn pointer-events-none inline-flex items-center gap-3 rounded-full border border-white/70 bg-white/10 px-8 py-4 text-xs uppercase tracking-[0.25em] text-white backdrop-blur-md transition hover:bg-white hover:text-black md:text-sm"
+                  className="card-cta-btn pointer-events-none inline-flex items-center gap-3 rounded-full border border-white/70 bg-white/10 px-6 py-3 text-xs uppercase tracking-[0.25em] text-white backdrop-blur-md transition hover:bg-white hover:text-black font-semibold"
                 >
                   View project <span aria-hidden>→</span>
                 </Link>
